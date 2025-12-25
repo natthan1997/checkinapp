@@ -1,0 +1,39 @@
+{
+  "name": "checkin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "clean": "node scripts/clean-next.mjs",
+    "dev": "next dev",
+    "dev:lan": "next dev --hostname 0.0.0.0 --port 3000",
+    "dev:lan:clean": "npm run clean && npm run dev:lan",
+    "build": "next build",
+    "build:clean": "npm run clean && npm run build",
+    "start": "next start",
+    "lint": "next lint",
+    "cap:sync": "cap sync ios && node scripts/capacitor-fix-startpath.mjs",
+    "ios:open": "cap open ios",
+    "ios:run:live": "cap run ios -l --external --port 3000",
+    "ios:run:live:clean": "npm run dev:lan:clean",
+    "ios:run:app": "npm run build && npm run cap:sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "lucide-react": "^0.562.0",
+    "next": "^15.5.9",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "19.0.1",
+    "@types/react-dom": "19.0.1",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "^15.5.9",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.16",
+    "typescript": "5.7.2"
+  }
+}

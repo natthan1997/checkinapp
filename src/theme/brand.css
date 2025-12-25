@@ -1,0 +1,62 @@
+:root {
+  /*
+    Design tokens (RGB triplets)
+    - Keep values as space-separated RGB: "R G B".
+    - Tailwind consumes these as: rgb(var(--token) / <alpha-value>).
+
+    How to change theme quickly:
+    - Update semantic tokens (bg/surface/ink/border/primary) first.
+    - The legacy --brand-* palette is kept for backwards compatibility.
+  */
+
+  /* Neutral foundation (iOS-style, soft cool background) */
+  --bg: 243 245 249; /* App background */
+  --surface: 255 255 255; /* Cards / inputs */
+  --surface-muted: 239 243 250; /* Subtle cool tint (chips, hovers) */
+  --border: 226 232 240; /* Hairline separators */
+  --ink: 11 18 32; /* Primary text */
+  --muted: 71 85 105; /* Secondary text */
+  --muted-2: 148 163 184; /* Tertiary / placeholders */
+
+  /* Semantic brand */
+  --primary: 27 44 79; /* Deep navy */
+  --primary-hover: 20 35 64;
+  --primary-soft: 233 238 247; /* Navy-tinted background */
+  --primary-soft-border: 211 223 241;
+  --focus-ring: 27 44 79; /* Use with low alpha for focus */
+
+  /* Legacy brand palette (do not remove; used across components today) */
+  --brand-50: 233 238 247;
+  --brand-100: 211 223 241;
+  --brand-200: 180 201 228;
+  --brand-300: 137 165 205;
+  --brand-400: 97 132 180;
+  --brand-600: 27 44 79;
+  --brand-700: 20 35 64;
+  --brand-800: 16 28 52;
+  --brand-900: 12 21 40;
+
+  /* Accent (kept for compatibility; avoid overusing in the new navy UI) */
+  --accent-yellow: 230 180 80;
+
+  /* Typography scale (rem) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+
+  --leading-xs: 1rem;
+  --leading-sm: 1.25rem;
+  --leading-base: 1.5rem;
+  --leading-lg: 1.75rem;
+  --leading-xl: 1.75rem;
+  --leading-2xl: 2rem;
+
+  /* Radius scale (px) */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+}

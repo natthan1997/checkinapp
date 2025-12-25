@@ -1,0 +1,57 @@
+@import "../theme/brand.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  /* Allow vertical rubber-band / bounce, block horizontal overscroll. */
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: auto;
+}
+
+body {
+  /*
+    Global UI baseline
+    - Light background + white surfaces for a clean, trustworthy booking UI.
+    - Prefer semantic tokens (bg/surface/ink/border/primary) over hard-coded colors.
+  */
+  @apply bg-bg text-ink antialiased;
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  /* iOS momentum scrolling (helps WebView feel more native). */
+  -webkit-overflow-scrolling: touch;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer utilities {
+  .glass-surface {
+    /* "Glass" utilities kept for compatibility; styled as minimal surfaces. */
+    @apply bg-surface border border-border/70;
+  }
+
+  .glass-card {
+    /* Cards: subtle radius, subtle elevation (no heavy borders). */
+    @apply glass-surface rounded-3xl shadow-sm;
+  }
+
+  .glass-input {
+    /* Inputs: light borders + calm focus ring; avoid loud outlines. */
+    @apply bg-surface border border-border/70 placeholder:text-muted-2 focus:border-primary/35 focus:outline-none focus:ring-2 focus:ring-focus/15;
+  }
+
+  .glass-chip {
+    @apply bg-surface-muted border border-border/60;
+  }
+}
